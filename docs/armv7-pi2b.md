@@ -2,14 +2,14 @@
 
 > 語言／Language：[**繁體中文**](armv7-pi2b.md) ｜ [English](armv7-pi2b.en.md) ｜ [简体中文](armv7-pi2b.zh-CN.md) ｜ [日本語](armv7-pi2b.ja.md) ｜ [한국어](armv7-pi2b.ko.md) ｜ [Español](armv7-pi2b.es.md)
 
-**結論：可以跑；已於實體 Pi2B 驗證官方 npm 套件 v1.5.2。** 執行已發布套件不需要改動 agent 程式碼；
+**結論：可以跑；已於實體 Pi2B 驗證官方 npm 套件 v1.8.0。** 執行已發布套件不需要改動 agent 程式碼；
 本分支另外補了兩個讓「從原始碼建置」與「未來的 armv7 原生 helper」不會卡住的小修改（見下方「本分支的修改」）。
 
 - 目標板：Raspberry Pi 2 Model B（armv7l, 4×900 MHz, 921 MiB RAM），Raspbian GNU/Linux 13 (trixie)
-- 最新實機測試：**2026-11-16，`@earendil-works/pi-coding-agent@1.5.2`**，隔離安裝器驗收 11/11 通過；另有本機模型請求測試。
-- 同步狀態：fork `main` 已包含 upstream 正式版 **v1.5.2** 與其發布後的 Kimi K3 測試修正；尚未發布的 upstream `main` 其他提交未納入。
-- v1.5.2 測試記錄：[`armv7-pi2b-verification-v1.5.2.md`](armv7-pi2b-verification-v1.5.2.md)；舊原始記錄 [`armv7-pi2b-verification.md`](armv7-pi2b-verification.md) 是 v1.5.0（2026-11-04）驗收，亦為 11/11 通過。
-- v1.5.2 本輪驗證 CLI 啟動與本機模型請求；**模型測試未測工具呼叫或原始碼建置**。
+- 最新實機測試：**2026-12-08，`@earendil-works/pi-coding-agent@1.8.0`**，安裝器驗收 11/11 通過（這次是**就地升級**板上的全域安裝 1.5.0 → 1.8.0）；另有 8K context 的本機模型請求測試（冷 139 s／暖 10 s）。
+- 同步狀態：fork `main` 已包含 upstream 正式版 **v1.8.0**；尚未發布的 upstream `main` 其他提交未納入。
+- v1.8.0 測試記錄：[`armv7-pi2b-verification-v1.8.0.md`](armv7-pi2b-verification-v1.8.0.md)；舊記錄 [`armv7-pi2b-verification-v1.5.2.md`](armv7-pi2b-verification-v1.5.2.md) 與 [`armv7-pi2b-verification.md`](armv7-pi2b-verification.md)（v1.5.0）分別是 1.5.2 與 1.5.0 的 11/11 驗收。
+- v1.8.0 本輪驗證 CLI 啟動與本機模型請求；**模型測試未測工具呼叫或原始碼建置**。
 - 其他語言版本見本頁最上方語言列
 
 ---

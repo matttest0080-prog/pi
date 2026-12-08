@@ -2,13 +2,13 @@
 
 > 언어／Language：[繁體中文](armv7-pi2b.md) ｜ [English](armv7-pi2b.en.md) ｜ [简体中文](armv7-pi2b.zh-CN.md) ｜ [日本語](armv7-pi2b.ja.md) ｜ **한국어** ｜ [Español](armv7-pi2b.es.md)
 
-**결론: 실행됩니다. 공식 npm 패키지 v1.5.2를 실물 Pi2B에서 검증했습니다.** 공개 npm 패키지 실행에는 agent 코드 수정이 필요 없습니다. 이 브랜치의 작은 변경 두 곳은 "armv7에서 소스로 빌드"와 "향후 armv7 네이티브 helper 제작"이 아키텍처 때문에 막히지 않도록 합니다(아래 "이 브랜치의 변경"). v1.5.0(2026-11-04)과 이번 v1.5.2(2026-11-16)의 격리 설치기 승인 검사는 모두 11/11 통과했습니다.
+**결론: 실행됩니다. 공식 npm 패키지 v1.8.0을 실물 Pi2B에서 검증했습니다.** 공개 npm 패키지 실행에는 agent 코드 수정이 필요 없습니다. 이 브랜치의 작은 변경 두 곳은 "armv7에서 소스로 빌드"와 "향후 armv7 네이티브 helper 제작"이 아키텍처 때문에 막히지 않도록 합니다(아래 "이 브랜치의 변경"). v1.5.0(2026-11-04)과 이번 v1.5.2(2026-11-16)의 격리 설치기 승인 검사는 모두 11/11 통과했습니다.
 
 - 대상 보드: Raspberry Pi 2 Model B(armv7l, 4×900 MHz, 921 MiB RAM), Raspbian GNU/Linux 13 (trixie)
-- 최신 실기 테스트: **2026-11-16, 공개된 `@earendil-works/pi-coding-agent@1.5.2`**. 격리 설치기 승인 11/11 통과, 별도로 로컬 모델 요청도 테스트했습니다.
-- 동기화 상태: fork `main`은 upstream 정식 **v1.5.2**와 릴리스 후 Kimi K3 테스트 수정을 포함합니다. 아직 공개되지 않은 upstream `main`의 추가 커밋은 포함하지 않습니다.
-- v1.5.2 보고서: [`armv7-pi2b-verification-v1.5.2.md`](armv7-pi2b-verification-v1.5.2.md); 이전 로그 [`armv7-pi2b-verification.md`](armv7-pi2b-verification.md)는 v1.5.0(2026-11-04, 11/11 통과) 기록입니다.
-- v1.5.2 모델 테스트 범위는 CLI 시작과 로컬 모델 요청이며, **도구 호출과 소스 빌드는 테스트하지 않았습니다**.
+- 최신 실기 테스트: **2026-12-08, 공개된 `@earendil-works/pi-coding-agent@1.8.0`**. 보드의 전역 설치를 1.5.0에서 1.8.0으로 **그 자리에서 업그레이드**했고 설치기 승인 11/11 통과. 별도로 8K context 로컬 모델 요청(콜드 139초/웜 10초)도 테스트했습니다.
+- 동기화 상태: fork `main`은 upstream 정식 **v1.8.0**을 포함합니다. 아직 공개되지 않은 upstream `main`의 추가 커밋은 포함하지 않습니다.
+- v1.8.0 보고서: [`armv7-pi2b-verification-v1.8.0.md`](armv7-pi2b-verification-v1.8.0.md); 이전 [v1.5.2 보고서](armv7-pi2b-verification-v1.5.2.md)는 기록으로 남습니다; 이전 로그 [`armv7-pi2b-verification.md`](armv7-pi2b-verification.md)는 v1.5.0(2026-11-04, 11/11 통과) 기록입니다.
+- v1.8.0 모델 테스트 범위는 CLI 시작과 로컬 모델 요청이며, **도구 호출과 소스 빌드는 테스트하지 않았습니다**.
 
 ---
 

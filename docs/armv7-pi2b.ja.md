@@ -2,13 +2,13 @@
 
 > 言語／Language：[繁體中文](armv7-pi2b.md) ｜ [English](armv7-pi2b.en.md) ｜ [简体中文](armv7-pi2b.zh-CN.md) ｜ **日本語** ｜ [한국어](armv7-pi2b.ko.md) ｜ [Español](armv7-pi2b.es.md)
 
-**結論：動きます。公式 npm パッケージ v1.5.2 を実機 Pi2B で検証しました。** 公開済み npm パッケージの実行に agent のコード変更は不要です。このブランチの小さな変更 2 か所は、「armv7 でソースからビルドする」場合と「将来 armv7 用ネイティブ helper を作る」場合がアーキテクチャで止まらないようにするものです（下記「このブランチの変更」）。v1.5.0（2026-11-04）と今回の v1.5.2（2026-11-16）の隔離インストーラー受け入れ検査は、どちらも 11/11 合格です。
+**結論：動きます。公式 npm パッケージ v1.8.0 を実機 Pi2B で検証しました。** 公開済み npm パッケージの実行に agent のコード変更は不要です。このブランチの小さな変更 2 か所は、「armv7 でソースからビルドする」場合と「将来 armv7 用ネイティブ helper を作る」場合がアーキテクチャで止まらないようにするものです（下記「このブランチの変更」）。v1.5.0（2026-11-04）と今回の v1.5.2（2026-11-16）の隔離インストーラー受け入れ検査は、どちらも 11/11 合格です。
 
 - 対象ボード：Raspberry Pi 2 Model B（armv7l、4×900 MHz、921 MiB RAM）、Raspbian GNU/Linux 13 (trixie)
-- 最新の実機テスト：**2026-11-16、公開済み `@earendil-works/pi-coding-agent@1.5.2`**。隔離インストーラー検査 11/11 合格、加えてローカルモデル要求をテスト。
-- 同期状態：fork の `main` は upstream 安定版 **v1.5.2** と公開後の Kimi K3 テスト修正を含みます。未公開の upstream `main` の追加コミットは含みません。
-- v1.5.2 レポート：[`armv7-pi2b-verification-v1.5.2.md`](armv7-pi2b-verification-v1.5.2.md)。旧ログ [`armv7-pi2b-verification.md`](armv7-pi2b-verification.md) は v1.5.0（2026-11-04、11/11 合格）の記録です。
-- v1.5.2 のモデル検証範囲は CLI 起動とローカルモデル要求で、**ツール呼び出しとソースビルドは未検証**。
+- 最新の実機テスト：**2026-12-08、公開済み `@earendil-works/pi-coding-agent@1.8.0`**。ボードのグローバル導入を 1.5.0 から 1.8.0 へ**その場で更新**し、インストーラー検査 11/11 合格。加えて 8K context のローカルモデル要求（コールド 139 秒／ウォーム 10 秒）。
+- 同期状態：fork の `main` は upstream 安定版 **v1.8.0** を含みます。未公開の upstream `main` の追加コミットは含みません。
+- v1.8.0 レポート：[`armv7-pi2b-verification-v1.8.0.md`](armv7-pi2b-verification-v1.8.0.md)。旧 [v1.5.2 レポート](armv7-pi2b-verification-v1.5.2.md) は履歴として残ります。旧ログ [`armv7-pi2b-verification.md`](armv7-pi2b-verification.md) は v1.5.0（2026-11-04、11/11 合格）の記録です。
+- v1.8.0 のモデル検証範囲は CLI 起動とローカルモデル要求で、**ツール呼び出しとソースビルドは未検証**。
 
 ---
 

@@ -2,16 +2,16 @@
 
 > Idioma／Language：[繁體中文](armv7-pi2b.md) ｜ [English](armv7-pi2b.en.md) ｜ [简体中文](armv7-pi2b.zh-CN.md) ｜ [日本語](armv7-pi2b.ja.md) ｜ [한국어](armv7-pi2b.ko.md) ｜ **Español**
 
-**Veredicto: sí, funciona — el paquete npm oficial v1.5.2 se probó en una Pi 2B real.** No hace falta
+**Veredicto: sí, funciona — el paquete npm oficial v1.8.0 se probó en una Pi 2B real.** No hace falta
 cambiar el código del agente para ejecutar el paquete publicado. Esta rama añade dos pequeños cambios
 "habilitadores" para que «compilar desde el código fuente en armv7» y «un futuro helper nativo para
 armv7» no queden bloqueados por la arquitectura (véase [Qué cambia esta rama](#4-qué-cambia-esta-rama)).
-Tanto la aceptación aislada de v1.5.0 (2026-11-04) como la actual de v1.5.2 (2026-11-16) superaron 11/11 comprobaciones.
+La aceptación aislada de v1.5.0 (2026-11-04), la de v1.5.2 (2026-11-16) y la actualización in situ de v1.8.0 (2026-12-08) en la placa superaron las 11 comprobaciones.
 
 - Placa objetivo: Raspberry Pi 2 Model B (armv7l, 4×900 MHz, 921 MiB de RAM), Raspbian GNU/Linux 13 (trixie)
-- Prueba de hardware más reciente: **2026-11-16 con `@earendil-works/pi-coding-agent@1.5.2`**; la aceptación del instalador aislado pasó 11/11, además de probar solicitudes a un modelo local.
-- Estado de sincronización: `main` del fork incluye la versión estable upstream **v1.5.2** y la corrección de prueba Kimi K3 posterior a su publicación; no incluye otros commits aún no publicados de upstream `main`.
-- Informe de v1.5.2: [`armv7-pi2b-verification-v1.5.2.md`](armv7-pi2b-verification-v1.5.2.md); el registro anterior [`armv7-pi2b-verification.md`](armv7-pi2b-verification.md) documenta la aceptación v1.5.0 (2026-11-04, 11/11).
+- Prueba de hardware más reciente: **2026-12-08 con `@earendil-works/pi-coding-agent@1.8.0`**, que actualizó in situ la instalación global de la placa de 1.5.0 a 1.8.0; además, solicitudes a un modelo local con 8K de contexto (fría 139 s / caliente 10 s).
+- Estado de sincronización: `main` del fork incluye la versión estable upstream **v1.8.0**; no incluye otros commits aún no publicados de upstream `main`.
+- Informe de v1.8.0: [`armv7-pi2b-verification-v1.8.0.md`](armv7-pi2b-verification-v1.8.0.md); el [informe de v1.5.2](armv7-pi2b-verification-v1.5.2.md) queda como histórico; el registro anterior [`armv7-pi2b-verification.md`](armv7-pi2b-verification.md) documenta la aceptación v1.5.0 (2026-11-04, 11/11).
 - La prueba del modelo v1.5.2 verificó el inicio de la CLI y solicitudes locales; **no probó llamadas a herramientas ni compilación desde código fuente**.
 
 ---
