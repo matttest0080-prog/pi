@@ -2,17 +2,18 @@
 
 > Language／語言：[繁體中文](armv7-pi2b.md) ｜ [**English**](armv7-pi2b.en.md) ｜ [简体中文](armv7-pi2b.zh-CN.md) ｜ [日本語](armv7-pi2b.ja.md) ｜ [한국어](armv7-pi2b.ko.md) ｜ [Español](armv7-pi2b.es.md)
 
-**Verdict: yes, it runs — `@earendil-works/pi-coding-agent@1.5.2` was tested on a physical Pi 2B.**
+**Verdict: yes, it runs — `@earendil-works/pi-coding-agent@1.8.0` was tested on a physical Pi 2B.**
 No agent source changes are required to run the published npm package. This branch adds two small
 enabling changes so that "building from source on ARMv7" and "a future ARMv7 native helper" are not
-blocked by the architecture (see [What this fork changes](#4-what-this-fork-changes)). Both the v1.5.0
-(2026-11-04) and current v1.5.2 (2026-11-16) isolated installer runs passed all 11 acceptance checks.
+blocked by the architecture (see [What this fork changes](#4-what-this-fork-changes)). The v1.5.0
+(2026-11-04) and v1.5.2 (2026-11-16) isolated installer runs, and the v1.8.0 (2026-12-08) in-place
+upgrade on the board, all passed the 11 acceptance checks.
 
 - Target board: Raspberry Pi 2 Model B (armv7l, 4x900 MHz, 921 MiB RAM), Raspbian GNU/Linux 13 (trixie)
-- Latest hardware test: **2026-11-16 with the published `@earendil-works/pi-coding-agent@1.5.2`**, installed into an isolated prefix and HOME.
-- Sync status: the fork's `main` includes upstream stable **v1.5.2** plus the upstream post-release Kimi K3 test correction. Further unreleased upstream `main` commits are not included.
-- Current v1.5.2 report: [`armv7-pi2b-verification-v1.5.2.md`](armv7-pi2b-verification-v1.5.2.md) records 11/11 isolated installer acceptance and the separate local-model test.
-- The v1.5.2 model test verified CLI startup and local-model requests; it did **not** test tool calls or a source build.
+- Latest hardware test: **2026-12-08 with the published `@earendil-works/pi-coding-agent@1.8.0`**, which upgraded the board's global install in place from 1.5.0; plus a local-model request test at 8K context (cold 139 s / warm 10 s).
+- Sync status: the fork's `main` includes upstream stable **v1.8.0**. Further unreleased upstream `main` commits are not included.
+- Current v1.8.0 report: [`armv7-pi2b-verification-v1.8.0.md`](armv7-pi2b-verification-v1.8.0.md) records 11/11 installer acceptance, the in-place upgrade and the local-model test; the [v1.5.2 record](armv7-pi2b-verification-v1.5.2.md) stays as history.
+- The v1.8.0 model test verified CLI startup and local-model requests; it did **not** test tool calls or a source build.
 - 繁體中文原版：[`armv7-pi2b.md`](armv7-pi2b.md)
 
 ---
