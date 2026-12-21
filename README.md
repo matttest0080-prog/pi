@@ -42,7 +42,7 @@ npm install -g --ignore-scripts @earendil-works/pi-coding-agent
 
 Pi requires Node.js 22.19 or newer. The macOS, Linux, and Windows installers can install it if needed. Pi does not require dependency lifecycle scripts for a normal npm installation.
 
-> **The pi agent itself runs on a Raspberry Pi 2 Model B.** This fork adds 32-bit ARM (ARMv7) support: install Node v22 `armv7l` into `$HOME` (no root) and use the npm command above. The published `@earendil-works/pi-coding-agent@1.5.2` was verified on the board on 2026-11-16 using an isolated install — see [Platform support: ARMv7 / Raspberry Pi 2](#platform-support-armv7--raspberry-pi-2).
+> **Independent ARMv7 / Raspberry Pi 2 verification fork.** This repository is an independent fork of [earendil-works/pi](https://github.com/earendil-works/pi), maintained by [matttest0080-prog](https://github.com/matttest0080-prog). The published `@earendil-works/pi-coding-agent` npm package is upstream's package: the CLI runs on a Raspberry Pi 2 Model B (ARMv7) with Node v22 `armv7l` installed into `$HOME` (no root) without agent code changes. The fork adds ARMv7 documentation, verification scripts, and two source-build enabling tweaks; the published `@earendil-works/pi-coding-agent@1.10.0` was verified on the board on 2026-12-14 (11/11 checks) — see [Platform support: ARMv7 / Raspberry Pi 2](#platform-support-armv7--raspberry-pi-2).
 
 Start Pi in the directory where you want it to work:
 
@@ -90,15 +90,20 @@ For Slack/chat automation and workflows see [earendil-works/pi-chat](https://git
 ## Platform support: ARMv7 / Raspberry Pi 2
 
 *Fork addition — see [docs/armv7-pi2b.md](docs/armv7-pi2b.md).* The published Linux binaries cover
-x64 and arm64 only, and Node ships official `linux-armv7l` builds only on the v22 line, but the CLI
-itself runs on 32-bit ARM. On a Raspberry Pi 2 Model B (ARMv7, 921 MiB RAM, Raspbian 13), install
-Node **v22 armv7l** into `$HOME` (no root), then use the npm package. The published
-`@earendil-works/pi-coding-agent@1.5.2` passed the isolated Pi2 installer acceptance on 2026-11-16
-(11/11 checks): `pi --version` started in 4.60 s, Node baseline RSS was 40 MiB, the package occupied
-154 MiB, and no `linux-arm` prebuild was present. Two separate local-model requests also completed
-through the board's llama.cpp router; tools were disabled, so no tool call or source build was tested.
-The earlier v1.5.0 installer run also passed 11/11 on 2026-11-04. See the [v1.5.2 hardware report](docs/armv7-pi2b-verification-v1.5.2.md).
-The TUI's X11/clipboard helper is
+x64 and arm64 only, and Node ships official `linux-armv7l` builds only on the v22 line, but the
+upstream CLI runs on 32-bit ARM without agent code changes. On a Raspberry Pi 2 Model B (ARMv7,
+921 MiB RAM, Raspbian 13), install Node **v22 armv7l** into `$HOME` (no root), then use the upstream
+npm package shown above. This fork adds ARMv7 documentation, verification scripts, and two
+source-build enabling tweaks (`packages/tui/native/linux/build.sh` skips `armv7l`/`armv6l` and
+`packages/tui/src/native-platform.ts` accepts `arm`); it does not publish its own npm package.
+
+The published `@earendil-works/pi-coding-agent@1.10.0` passed the Pi2 installer acceptance on
+2026-12-14 (11/11 checks, an in-place upgrade from 1.8.0): `pi --version` started in 4.92 s, Node
+baseline RSS was 39 MiB, the Node installation occupied 187 MB, the pi package occupied 172 MB, and
+no `linux-arm` prebuild was present. Two local-model requests also completed through the board's
+llama.cpp router (cold 190 s / warm 16 s); tools were disabled, and no tool call, source build,
+gateway behaviour, or model answer quality was tested. See the [v1.10.0 hardware report](docs/armv7-pi2b-verification-v1.10.0.md);
+earlier v1.8.0, v1.5.2, and v1.5.0 reports remain historical. The TUI's X11/clipboard helper is
 x64/arm64-only and is skipped by design on other architectures (the coding agent falls back to the
 command-line clipboard tools).
 
@@ -231,6 +236,8 @@ MIT
 ### Forks and the Google AI Ultra plan sign-in
 
 pi's Google AI Ultra plan sign-in uses a Google OAuth client that Google approved for pi only (`PI_GOOGLE_AI_ULTRA_CLIENT` in [`packages/coding-agent/src/core/client-identity.ts`](packages/coding-agent/src/core/client-identity.ts)). Forks and other apps built on pi's packages must register their own Google OAuth client and replace pi's. `@earendil-works/pi-ai` ships no client; see "OAuth Providers" in [`packages/ai/README.md`](packages/ai/README.md#oauth-providers).
+
+Upstream Pi is built by Earendil Inc.; this ARMv7 / Raspberry Pi 2 verification fork is maintained independently by [matttest0080-prog](https://github.com/matttest0080-prog) under the MIT License.
 
 <p align="center">
   <a href="https://pi.dev">pi.dev</a> domain graciously donated by
