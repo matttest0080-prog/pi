@@ -10,7 +10,7 @@ blocked by the architecture (see [What this fork changes](#4-what-this-fork-chan
 upgrade on the board, all passed the 11 acceptance checks.
 
 - Target board: Raspberry Pi 2 Model B (armv7l, 4x900 MHz, 921 MiB RAM), Raspbian GNU/Linux 13 (trixie)
-- Latest hardware test: **2026-12-14 with the published `@earendil-works/pi-coding-agent@1.10.0`**, which upgraded the board's global install in place from 1.5.0; plus a local-model request test at 8K context (cold 190 s / warm 16 s).
+- Latest hardware test: **2026-12-14 with the published `@earendil-works/pi-coding-agent@1.10.0`**, which upgraded the board's global install in place from 1.8.0; plus a local-model request test at 8K context (cold 190 s / warm 16 s).
 - Sync status: the fork's `main` includes upstream stable **v1.10.0**. Further unreleased upstream `main` commits are not included.
 - Current v1.10.0 report: [`armv7-pi2b-verification-v1.10.0.md`](armv7-pi2b-verification-v1.10.0.md) records 11/11 installer acceptance, the in-place upgrade and the local-model test; the [v1.5.2 record](armv7-pi2b-verification-v1.5.2.md) stays as history.
 - The v1.10.0 model test verified CLI startup and local-model requests; it did **not** test tool calls or a source build.
@@ -24,7 +24,7 @@ upgrade on the board, all passed the 11 acceptance checks.
 | --- | --- |
 | **Node 22 has official armv7l builds; Node 23+ does not** | `nodejs.org/dist/index.json`: every v22 release ships `linux-armv7l` (**35/35**, including all 11 releases >= 22.19, latest v22.23.2); none of the 12 most recent releases (v23+) do. This repo requires `engines.node >= 22.19.0` → **only the v22 line satisfies it** |
 | **The official prebuilt binaries contain no armv7** | Release assets are `linux-x64` / `linux-arm64` / `darwin-x64|arm64` / `windows-x64|arm64` only, and `build-binaries.yml` lists exactly those four platform cases → the official tarball is **not usable** |
-| **The npm package route has no native obstacle** | `@earendil-works/pi-coding-agent@1.5.2`: **no `os`/`cpu` restriction**, ships a prebuilt CLI (`dist/bundle/*.js`), depends only on plain JS or wasm (`photon-node` carries `photon_rs_bg.wasm`), `canvas` is a `devDependency` only, and the session backend uses Node's built-in `node:sqlite` |
+| **The npm package route has no native obstacle** | `@earendil-works/pi-coding-agent@1.10.0`: **no `os`/`cpu` restriction**, ships a prebuilt CLI (`dist/bundle/*.js`), depends only on plain JS or wasm (`photon-node` carries `photon_rs_bg.wasm`), `canvas` is a `devDependency` only, and the session backend uses Node's built-in `node:sqlite` |
 
 The only functional loss: the TUI's native X11/clipboard helper (`linux-platform-x11.node`) ships
 prebuilds for x64/arm64 only, and the loader `packages/tui/src/native-platform.ts` returns `undefined`
@@ -75,7 +75,7 @@ ln -sfn ~/opt/node-v22.23.2-linux-armv7l ~/opt/node22
 export PATH="$HOME/opt/node22/bin:$HOME/.local/bin:$PATH"
 node -v                      # v22.23.2
 npm install -g --prefix ~/.local @earendil-works/pi-coding-agent
-pi --version                 # 1.5.2
+pi --version                 # 1.10.0
 
 # 3) Persist it (append to ~/.bashrc)
 echo 'export PATH="$HOME/opt/node22/bin:$HOME/.local/bin:$PATH"' >> ~/.bashrc
@@ -199,4 +199,4 @@ board itself** - no PC and no external API:
 
 ## 中文摘要（Chinese summary）
 
-**結論：官方 npm 套件 v1.5.2 已在實體 Pi2B 上完成隔離安裝，安裝器驗收 11/11 通過，另完成本機模型請求測試。** 模型測試未測工具呼叫或原始碼建置；v1.5.0（2026-11-04）的安裝器也曾 11/11 通過。armv7 上 TUI 原生 X11／剪貼簿 helper 仍由載入器略過並回退至命令列工具。本分支只加了兩處「使能」修改，讓 armv7 從原始碼建置不會整包失敗。完整中文說明見 [`armv7-pi2b.md`](armv7-pi2b.md)。
+**結論：官方 npm 套件 v1.10.0 已在實體 Pi2B 上完成就地升級，安裝器驗收 11/11 通過，另完成本機模型請求測試。** 模型測試未測工具呼叫或原始碼建置；v1.8.0、v1.5.2 與 v1.5.0 的記錄保留為歷史。armv7 上 TUI 原生 X11／剪貼簿 helper 仍由載入器略過並回退至命令列工具。本分支只加了兩處「使能」修改，讓 armv7 從原始碼建置不會整包失敗。完整中文說明見 [`armv7-pi2b.md`](armv7-pi2b.md)。
